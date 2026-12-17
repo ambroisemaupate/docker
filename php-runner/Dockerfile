@@ -45,6 +45,12 @@ echo "php ALL=(ALL) NOPASSWD:ALL" > /etc/sudoers.d/php
 curl -sSLf  https://github.com/mlocati/docker-php-extension-installer/releases/download/${INSTALL_PHP_EXTENSIONS_VERSION}/install-php-extensions \
     --output /usr/local/bin/install-php-extensions
 chmod +x /usr/local/bin/install-php-extensions
+# pear.php.net is unreliable: install PEAR from its GitHub mirror when the image lacks pecl (PHP 8.6+)
+if ! command -v pecl >/dev/null; then
+    curl -sSLf https://raw.githubusercontent.com/pear/pearweb_phars/master/install-pear-nozlib.phar --output /tmp/pear.phar
+    php /tmp/pear.phar -d "$(php-config --prefix)/lib/php" -b "$(php-config --prefix)/bin"
+    rm /tmp/pear.phar
+fi
 install-php-extensions @composer-${COMPOSER_VERSION} ${EXTENSIONS}
 # phpredis from GitHub (pecl.php.net is unreliable), with liblzf submodule
 # REDIS_VERSION can be a tag or a commit
