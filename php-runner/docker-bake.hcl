@@ -19,25 +19,25 @@ target "runner" {
                 extensions = "${EXTENSIONS}"
             },
             {
-                version = "8.2.36",
+                version = "8.2.37",
                 shortVersion = "8.2",
                 distrib = "bookworm",
                 extensions = "${EXTENSIONS}"
             },
             {
-                version = "8.3.37",
+                version = "8.3.38",
                 shortVersion = "8.3",
                 distrib = "bookworm",
                 extensions = "${EXTENSIONS}"
             },
             {
-                version = "8.4.28",
+                version = "8.4.29",
                 shortVersion = "8.4",
                 distrib = "bookworm",
                 extensions = replace(replace(EXTENSIONS, " imap ", " php/pecl-mail-imap@1.0.3 "), " pspell ", " php/pecl-text-pspell@1.0.1 ")
             },
             {
-                version = "8.5.13",
+                version = "8.5.14",
                 shortVersion = "8.5",
                 distrib = "trixie",
                 # https://github.com/php-amqp/php-amqp/issues/600
@@ -45,7 +45,7 @@ target "runner" {
             },
             {
                 # Release candidate: no moving 8.6 tag until GA
-                version = "8.6.0",
+                version = "8.6.1",
                 shortVersion = "8.6",
                 distrib = "trixie",
                 # imap, pcov and pspell do not build on 8.6 yet, apcu, imagick, Xdebug and redis from pre-releases
