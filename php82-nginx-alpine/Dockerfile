@@ -2,7 +2,7 @@ FROM php:8.2-fpm-alpine
 MAINTAINER Ambroise Maupate <ambroise@rezo-zero.com>
 LABEL org.opencontainers.image.authors="Ambroise Maupate <ambroise@rezo-zero.com>"
 
-ARG EXT_AMQP_VERSION=latest
+ARG EXT_AMQP_VERSION=v2.2.0
 ARG EXT_APCU_VERSION=v5.1.28
 ARG EXT_IMAGICK_VERSION=3.8.1
 ARG EXT_REDIS_VERSION=6.3.0

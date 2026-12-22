@@ -3,7 +3,7 @@ MAINTAINER Ambroise Maupate <ambroise@rezo-zero.com>
 LABEL org.opencontainers.image.authors="Ambroise Maupate <ambroise@rezo-zero.com>"
 
 ARG IMAGICK_VERSION=3.7.0
-ARG EXT_AMQP_VERSION=latest
+ARG EXT_AMQP_VERSION=v2.2.0
 
 RUN apk --no-cache update \
     && apk --no-cache upgrade \
